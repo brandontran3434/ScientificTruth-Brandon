@@ -5,7 +5,7 @@ export const sections = [
   {
     id: 'overview',
     label: 'Overview',
-    author: 'Brandon',
+    author: 'Brandon Tran',
     title: 'Overview',
     blocks: [
       { k: 'p', t: 'The core question: can science give us knowledge? Society, as it stands, treats “scientific” as something reliable or certain; epistemology, however, asks what methods science uses to actually produce genuine knowledge.  If science can’t produce genuine knowledge, are they just providing an estimation or best guess? Because science relies on a mix of sensory observation (empiricism), creative hypothesis building (through logic, rationalism), and community consensus,  philosophers remain divided on if scientific theories fully account for reality with 100 percent certainty, if they are simply useful tools for making predictions, or if they simply reflect the shared framework of a given era. (Velasquez, 339-340)' },
@@ -48,7 +48,7 @@ export const sections = [
   {
     id: 'strengths',
     label: 'Strengths',
-    author: 'Hassan',
+    author: 'Hassam',
     title: 'Strengths of the View That Science Gives Us Knowledge and Truth',
     blocks: [
       { k: 'p', t: 'By using science as a source of knowledge and truth, protecting our claims with evidence, exposing mistakes and differentiating ourselves from simply guessing what is true and what isn’t.' },
@@ -96,7 +96,7 @@ export const sections = [
   {
     id: 'philosopher',
     label: 'Philosopher',
-    author: 'Ayan',
+    author: 'Ayaan',
     title: 'Philosopher: Karl Popper',
     blocks: [
       { k: 'h', t: 'Biography' },
@@ -132,7 +132,7 @@ export const sections = [
   {
     id: 'criticisms',
     label: 'Criticisms',
-    author: 'Sauras',
+    author: 'Sourish',
     title: 'Criticisms',
     outline: [
       { m: '1.', t: 'Problem of Induction:', c: [

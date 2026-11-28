@@ -69,53 +69,75 @@ function Outline({ items }) {
   )
 }
 
+const ICONS = {
+  overview: (
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg>
+  ),
+  strengths: (
+    <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>
+  ),
+  philosopher: (
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>
+  ),
+  criticisms: (
+    <svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.5" /></svg>
+  ),
+}
+
+const idFromHash = () => {
+  const h = window.location.hash.replace('#', '')
+  return sections.some((s) => s.id === h) ? h : sections[0].id
+}
+
 export default function App() {
-  const [active, setActive] = useState(sections[0].id)
+  const [active, setActive] = useState(idFromHash)
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id))
-      },
-      { rootMargin: '-35% 0px -60% 0px' },
-    )
-    sections.forEach((s) => {
-      const el = document.getElementById(s.id)
-      if (el) obs.observe(el)
-    })
-    return () => obs.disconnect()
+    const onHash = () => setActive(idFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const go = (id) => {
+    window.location.hash = id
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const idx = sections.findIndex((s) => s.id === active)
+  const s = sections[idx]
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <span className="brand">Can Science Give Us Knowledge/Truth?</span>
-          <nav>
-            {sections.map((s) => (
-              <button key={s.id} className={active === s.id ? 'on' : ''} onClick={() => go(s.id)}>
-                {s.label}
-              </button>
-            ))}
-          </nav>
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="logo">
+          <span className="logo-mark">{ICONS.overview}</span>
+          <span>Can Science Give Us Knowledge/Truth?</span>
         </div>
-      </header>
+        <nav>
+          {sections.map((x) => (
+            <button key={x.id} className={active === x.id ? 'on' : ''} onClick={() => go(x.id)}>
+              <span className="ico">{ICONS[x.id]}</span>
+              <span className="nav-text">
+                <strong>{x.author}</strong>
+                <small>{x.label}</small>
+              </span>
+            </button>
+          ))}
+        </nav>
+      </aside>
 
-      <main>
-        <section className="hero">
-          <h1>Can Science Give Us Knowledge/Truth?</h1>
-          <p>Brandon · Sauras · Hassan · Ayan</p>
-        </section>
+      <main key={s.id}>
+        <div className="glow" aria-hidden="true">
+          <div className="arc" />
+        </div>
+        <section className="panel">
+          <div className="eyebrow">
+            {String(idx + 1).padStart(2, '0')} · {s.label}
+          </div>
+          <h1>{s.author}</h1>
+          <h2>{s.title}</h2>
 
-        {sections.map((s, idx) => (
-          <section key={s.id} id={s.id} className="panel">
-            <div className="eyebrow">
-              {String(idx + 1).padStart(2, '0')} · {s.label} · {s.author}
-            </div>
-            <h2>{s.title}</h2>
-
+          <div className="card">
             {s.blocks && s.blocks.map((b, i) => <Block key={i} b={b} />)}
             {s.outline && <Outline items={s.outline} />}
 
@@ -127,20 +149,18 @@ export default function App() {
                 ))}
               </ul>
             </div>
+          </div>
 
-            <div className="pager">
-              {idx > 0 ? (
-                <button onClick={() => go(sections[idx - 1].id)}>← {sections[idx - 1].label}</button>
-              ) : <span />}
-              {idx < sections.length - 1 ? (
-                <button className="primary" onClick={() => go(sections[idx + 1].id)}>{sections[idx + 1].label} →</button>
-              ) : (
-                <button onClick={() => go('overview')}>Back to top ↑</button>
-              )}
-            </div>
-          </section>
-        ))}
+          <div className="pager">
+            {idx > 0 ? (
+              <button onClick={() => go(sections[idx - 1].id)}>← {sections[idx - 1].author}</button>
+            ) : <span />}
+            {idx < sections.length - 1 && (
+              <button className="primary" onClick={() => go(sections[idx + 1].id)}>{sections[idx + 1].author} →</button>
+            )}
+          </div>
+        </section>
       </main>
-    </>
+    </div>
   )
 }
