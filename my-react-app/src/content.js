@@ -1,3 +1,4 @@
+import lavaAd from './assets/lava-avocado-ad.png'
 import marchPoster from './assets/march-for-science.jpg'
 // All text below is copied verbatim from the group's PDF (Epistemology Webpage).
 // Block types: h (heading), p (paragraph), q (bullet), src (source line), cite (citation), video (YouTube id)
@@ -5,6 +6,7 @@ import marchPoster from './assets/march-for-science.jpg'
 export const sections = [
   {
     id: 'overview',
+    ad: lavaAd,
     label: 'Overview',
     author: 'Brandon Tran',
     title: 'Overview',

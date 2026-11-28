@@ -138,6 +138,7 @@ export default function App() {
           <h1>{s.author}</h1>
           <h2>{s.title}</h2>
 
+          <div className={s.ad ? 'layout has-ad' : 'layout'}>
           <div className="card">
             {s.blocks && s.blocks.map((b, i) => <Block key={i} b={b} />)}
             {s.outline && <Outline items={s.outline} />}
@@ -150,6 +151,13 @@ export default function App() {
                 ))}
               </ul>
             </div>
+          </div>
+          {s.ad && (
+            <aside className="ad">
+              <span className="ad-label">Ad</span>
+              <img src={s.ad} alt="Advertisement: The Benefits of Lava Avocado" />
+            </aside>
+          )}
           </div>
 
           <div className="pager">
