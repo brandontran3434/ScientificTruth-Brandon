@@ -77,6 +77,8 @@ main { position: relative; flex: 1; min-width: 0; overflow: hidden; }
 .card p.source, .card p.cite { font-size: 14px; color: var(--muted); }
 .cite { padding-left: 14px; border-left: 3px solid var(--accent); }
 
+.poster { margin: 12px 0 20px; text-align: center; }
+.poster img { width: 100%; max-width: 380px; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 0 30px rgba(124,108,255,.25); }
 .video { margin: 12px 0 20px; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 0 30px rgba(124,108,255,.25); }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

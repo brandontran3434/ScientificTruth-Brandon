@@ -48,6 +48,7 @@ function Block({ b }) {
     case 'src': return <p className="source"><Linkify text={b.t} /></p>
     case 'cite': return <p className="cite"><Linkify text={b.display ?? b.t} /></p>
     case 'video': return <Video id={b.id} />
+    case 'img': return <figure className="poster"><img src={b.src} alt={b.alt} /></figure>
     default: return null
   }
 }

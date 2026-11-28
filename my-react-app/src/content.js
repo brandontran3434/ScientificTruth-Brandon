@@ -1,3 +1,4 @@
+import marchPoster from './assets/march-for-science.jpg'
 // All text below is copied verbatim from the group's PDF (Epistemology Webpage).
 // Block types: h (heading), p (paragraph), q (bullet), src (source line), cite (citation), video (YouTube id)
 
@@ -67,6 +68,7 @@ export const sections = [
       { k: 'h', t: 'How The View That Science Gives Us Knowledge and Truth Can Be Applied In Real World Examples:' },
       { k: 'h3', t: '1. Poster: March for Science, Earth Day April 22, 2017 by Chuck Sperry.' },
       { k: 'p', t: 'This poster was made for a worldwide series of rallies defending science and evidence based policy. It shows a close up human eye with a galaxy reflected in it. Sperry told KQED  he wanted to show wonder and discovery. It is related to the topic because it represents science as a way of looking at the world and finding out what is true, and the march itself was a statement that society should trust evidence.' },
+      { k: 'img', src: marchPoster, alt: 'March for Science, Earth Day April 22, 2017 poster by Chuck Sperry' },
       { k: 'cite', t: 'Rock Poster Artist Chuck Sperry Turns Focus to Science March." KQED, 19 Sept. 2024, www.kqed.org/arts/13077335/rock-poster-artist-chuck-sperry-turns-focus-to-science-march. Accessed 27 Nov. 2026.' },
       { k: 'h3', t: '2. Song: “Science Is Real” by They Might Be Giants (2009).' },
       { k: 'p', t: 'This is a children’s educational song from the album Here Comes Science. It says that stories about things like angels and unicorns can be enjoyable, but when we want real knowledge, the facts are with science. It also explains that a scientific theory is not a hunch or a guess but a question that has been put through many tests. This directly relates to the textbook\'s point that scientific theories earn trust by surviving testing (Velasquez 343-344).' },
