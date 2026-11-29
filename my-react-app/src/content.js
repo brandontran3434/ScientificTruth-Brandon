@@ -1,6 +1,6 @@
 import lavaAd from './assets/lava-avocado-ad.png'
 import marchPoster from './assets/march-for-science.jpg'
-import sourishAd from './assets/sourish-detailing-ad.jpg'
+import sourishAd from './assets/sourish-detailing-ad.png'
 // All text below is copied verbatim from the group's PDF (Epistemology Webpage).
 // Block types: h (heading), p (paragraph), q (bullet), src (source line), cite (citation), video (YouTube id)
 
@@ -141,63 +141,43 @@ export const sections = [
     author: 'Sourish',
     title: 'Criticisms',
     outline: [
-      { m: '1.', t: 'Problem of Induction:', c: [
-        { m: 'a.', t: 'The problem of Induction is the idea that just because something has always been doing something one way, doesn’t mean it will keep doing that' },
-        { m: 'b.', t: 'Jessop, Thomas Edmund. "Problem of Induction." Encyclopædia Britannica, 1 Nov. 2026, www.britannica.com/topic/problem-of-induction.', c: [
-          { m: 'i.', t: 'Classically formalized by David Hume (Jessop)' },
-          { m: 'ii.', t: 'Two problems with induction (Jessop)', c: [
-            { m: '1.', t: 'Appeals to the uniformity observed in nature' },
-            { m: '2.', t: 'Relies on the notion of cause and effect, or necessary connection.' },
-          ] },
-          { m: 'iii.', t: 'An example is the idea that the sun will rise everyday, just because it has risen everyday does not mean that it will 100% rise the next (Jessop)', c: [
-            { m: '1.', t: 'The reason this notion cannot be considered 100% true is because the reasoning is circular.' },
-            { m: '2.', t: 'If you ask why the sun will rise the next day, you can say it has every day in the past, so it must in the future. But then you have to assume that the future will reflect the past, now what is the basis of that assumption? The future has usually reflected the past. rendering the argument circular.' },
+      { m: '', t: 'Problem of Induction:', c: [
+        { m: '-', t: 'The problem of Induction is the idea that just because something has always been doing something one way, doesn’t mean it will keep doing that. This argument was classically formalized by David Hume and there are two main problems with induction. (Jessop)', c: [
+          { m: '-', t: 'It appeals to the uniformity observed in nature' },
+          { m: '-', t: 'Relies on the notion of cause and effect, or necessary connection.', c: [
+            { m: '-', t: 'An example is the idea that the sun will rise everyday, just because it has risen everyday does not mean that it will 100% rise the next' },
+            { m: '-', t: 'The reason this notion cannot be considered 100% true is because the reasoning is circular.' },
+            { m: '-', t: 'If you ask why the sun will rise the next day, you can say it has every day in the past, so it must in the future. But then you have to assume that the future will reflect the past, now what is the basis of that assumption? The future has usually reflected the past. rendering the argument circular.' },
           ] },
         ] },
-        { m: 'c.', t: 'Groundhog Day:', c: [
-          { m: 'i.', t: 'Groundhog Day (Clip 3) - Repeated Dying Sequence. Uploaded by Movieclips, 15 Mar. 2016, www.youtube.com/watch?v=dFvIvNRUUao.' },
-          { m: 'ii.', t: 'The main character, Phil Connors, gets stuck in a time loop and wakes up on February 2nd every day. Eventually, he gets used to it and starts living like nothing he does that day matters, since it will always be February 2nd when he wakes up. He starts doing activities that would be self-destructive if the days weren’t resetting, such as binge eating and committing crimes. This shows how accustomed to the time loop Phil gets. He begins living using induction, that the future events will be like the past events and the time loop will continue. One day, the time loop stops. This is where the problem of induction comes in, he can’t continue living as if he is going to continue to wake up on February 2nd, because the time loop could break at any day.  ("Groundhog Day" 00:45–01:12)' },
-          { m: 'iii.', t: 'This clip shows the time loop and how he tries killing himself, something he wouldn’t do if he believed that the time loop wasn’t going to continue.  ("Groundhog Day" 00:45–01:12)', video: 'dFvIvNRUUao' },
+        { m: 'Application Piece: Groundhog Day', c: [
+          { m: '-', t: 'Description: The main character, Phil Connors, gets stuck in a time loop and wakes up on February 2nd every day. Eventually, he gets used to it and starts living like nothing he does that day matters, since it will always be February 2nd when he wakes up. He starts doing activities that would be self-destructive if the days weren’t resetting, such as binge eating and committing crimes. This shows how accustomed to the time loop Phil gets. He begins living using induction, that the future events will be like the past events and the time loop will continue. One day, the time loop stops. This is where the problem of induction comes in, he can’t continue living as if he is going to continue to wake up on February 2nd, because the time loop could break at any day.' },
+          { m: '-', t: 'Explanation: This clip shows the time loop and how he tries killing himself, something he wouldn’t do if he believed that the time loop wasn’t going to continue. ("Groundhog Day" 00:45–01:12)', video: 'dFvIvNRUUao' },
         ] },
       ] },
-      { m: '2.', t: 'Pessimistic Meta-Induction:', c: [
-        { m: 'a.', t: 'Science is always changing, so how can we be sure we got it right this time?  (Page 398)' },
-        { m: 'b.', t: 'If every single theory made in the past before has been wrong before, that means that our current theory could be wrong as well (Page 398)' },
-        { m: 'c.', t: 'An example is the standard theory of matter, how can we be sure of the four elementary particles if we can’t observe them. (Page 398)' },
-        { m: 'd.', t: 'Psillos, Stathis. "Realism and Theory Change in Science." The Stanford Encyclopedia of Philosophy, edited by Edward N. Zalta, Fall 2022 ed., Metaphysics Research Lab, Stanford University, 11 July 2022, plato.stanford.edu/entries/realism-theory-change/#ScieRealPessIndu.', c: [
-          { m: 'i.', t: '“The history of science, it is claimed, is at odds with scientific realism’s epistemic optimism. It is full of theories which were shown to be false and abandoned, despite their empirical successes. Hence, it is claimed, realists cannot be warrantedly optimistic about the (approximate) truth of currently empirically successful theories. If we take the historical evidence seriously, it is claimed, current theories too will, sooner or later, be abandoned and take their place in future history-of-science courses. “ (Psillos)' },
+      { m: '', t: 'Pessimistic Meta-Induction:', c: [
+        { m: '-', t: 'Pessimistic Meta-Induction asks science is always changing, so how can we be sure we got it right this time?  The argument goes as follows: If every single theory made in the past has been wrong before, that means that our current theory could be wrong as well. An example is the standard theory of matter, how can we be sure of the four elementary particles if we can’t observe them. (Velasquez, 398)' },
+        { m: 'Quote', c: [
+          { m: '-', t: '“The history of science… is full of theories which were shown to be false and abandoned, despite their empirical successes. Hence, it is claimed, realists cannot be warrantedly optimistic about the (approximate) truth of currently empirically successful theories. If we take the historical evidence seriously, it is claimed, current theories too will, sooner or later, be abandoned and take their place in future history-of-science courses. “ (Psillos)' },
         ] },
-        { m: 'e.', t: 'Inception:', c: [
-          { m: 'i.', t: 'Inception (2010) - The Ending Scene (10/10). Performance by Leonardo DiCaprio, directed by Christopher Nolan, Movieclips, 9 Apr. 2021, www.youtube.com/watch?v=pQd1-4tqymo.' },
-          { m: 'ii.', t: 'The entire story revolves around going into somebody\'s dreams, a fake reality. The characters use totems, physical objects that they can use to test if their current reality is real. But the ending leaves it completely ambiguous, they claim to be in the ultimate real reality, but the totem is showing that they aren’t, so could the totem be wrong? ("Inception" 02:15–02:45)' },
-          { m: 'iii.', t: 'This clip is the ending clip of Inception, Cobb uses the top to test whether or not the current reality he is in is the real one. But, he doesn’t look this time, he doesn’t care if the reality he is in now is wrong. This mirrors pessimistic meta-induction because in pessimistic meta-induction, we can never be sure if our current scientific reality is true. The same way, Cobb cannot be sure if his current reality is true or not, but it doesn’t matter to him because he believes that it is.  ("Inception" 02:15–02:45)', video: 'pQd1-4tqymo' },
+        { m: 'Application Piece: Inception', c: [
+          { m: '-', t: 'Description: The entire story revolves around going into somebody\'s dreams, a fake reality. The characters use totems, physical objects that they can use to test if their current reality is real. But the ending leaves it completely ambiguous, they claim to be in the ultimate real reality, but the totem is showing that they aren’t, so could the totem be wrong?' },
+          { m: '-', t: 'Explanation: This clip is the ending clip of Inception, Cobb uses the top to test whether or not the current reality he is in is the real one. But, he doesn’t look this time, he doesn’t care if the reality he is in now is wrong. This mirrors pessimistic meta-induction because in pessimistic meta-induction, we can never be sure if our current scientific reality is true. The same way, Cobb cannot be sure if his current reality is true or not, but it doesn’t matter to him because he believes that it is. ("Inception" 02:15–02:45)', video: 'pQd1-4tqymo' },
         ] },
       ] },
-      { m: '3.', t: 'Underdetermination of Theory by Data:', c: [
-        { m: 'a.', t: 'You need to depend on simplicity and mathematical symmetry to fit experimental data because you could use multiple models in various levels of complexity to fit it.' },
-        { m: 'b.', t: 'https://plato.stanford.edu/entries/qt-issues/', c: [
-          { m: 'i.', t: 'It’s the idea that experimental data can have multiple different models that can follow it, and we can’t tell which one would be the most correct.' },
-          { m: 'ii.', t: 'An example is explanations about quantum mechanics. The Copenhagen Interpretation says that particles exist in probability waves until observed, while the many-worlds interpretation says that every quantum event splits the world into two different realities. Both use the same math and have the same results, but talk about two very different realities.' },
-        ] },
-        { m: 'c.', t: 'Life of Pi:', c: [
-          { m: 'i.', t: 'https://www.youtube.com/watch?v=dW_Kse2yPYs', video: 'dW_Kse2yPYs' },
-          { m: 'ii.', t: 'Life of Pi shows underdetermination of theory by data by providing two explanations for the same story. Life of Pi is about Pi, a boy who got stranded on sea with a tiger, and the story of how he survived. At the end, he got back to land and was interrogated about his story, but the detectives weren’t satisfied with the living with a tiger story, so Pi gave them another one. One where he was the tiger, and that he was on a boat with people who kept fighting until he was the only one left. Both of these stories can explain the same outcome, the one you chose depends on which one you like better. The same thing goes with the underdetermination of theory by data problem, you can always make up more explanations for the same set of data and you have no way of knowing if your current explanation is correct.' },
+      { m: '', t: 'Underdetermination of Theory by Data:', c: [
+        { m: '-', t: 'The underdetermination of theory by data argues that you need to depend on simplicity and mathematical symmetry to fit experimental data because you could use multiple models in various levels of complexity to fit it.' },
+        { m: '-', t: 'It’s the idea that experimental data can have multiple different models that can follow it, and we can’t tell which one would be the most correct. An example is explanations about quantum mechanics. The Copenhagen Interpretation says that particles exist in probability waves until observed, while the many-worlds interpretation says that every quantum event splits the world into two different realities. Both use the same math and have the same results, but talk about two very different realities. (Stathis)' },
+        { m: 'Application Piece: Life of Pi', c: [
+          { m: '-', t: 'Life of Pi shows underdetermination of theory by data by providing two explanations for the same story. Life of Pi is about Pi, a boy who got stranded on sea with a tiger, and the story of how he survived. At the end, he got back to land and was interrogated about his story, but the detectives weren’t satisfied with living with a tiger story, so Pi gave them another one. One where he was the tiger, and that he was on a boat with people who kept fighting until he was the only one left. Both of these stories can explain the same outcome, the one you chose depends on which one you like better. The same thing goes with the underdetermination of theory by data problem, you can always make up more explanations for the same set of data and you have no way of knowing if your current explanation is correct.', video: 'gZF6Ys7diDg' },
         ] },
       ] },
-      { m: '4.', t: 'Falsification:', c: [
-        { m: 'a.', t: 'You can never prove a theory true, you can only prove it false' },
-        { m: 'b.', t: 'Science can never prove anything to be 100% true' },
-        { m: 'c.', t: 'Shea, Brendan. "Karl Popper: Philosophy of Science." Internet Encyclopedia of Philosophy, edited by James Fieser and Bradley Dowden, iep.utm.edu/pop-sci/. Accessed 26 Nov. 2026.', c: [
-          { m: 'i.', t: 'To illustrate this example, imagine that you travel the world and count 10,000 white swans. Can you now say with 100% certainty that there are no black swans? No, the 10,001 swan could be a black swan and disprove your theory. Science works in a similar way, theories can only be tested and proven false, never proven true.  (Shea)' },
-        ] },
-        { m: 'd.', t: 'Science experiments are designed to prove scientific theories wrong, rather than to test them as right. (Shea)', c: [
-          { m: 'i.', t: 'An example is the gold foil experiment, it was designed to see if particles would go through a thin layer of gold foil, if they all bounced off / didn’t go through, the theory that the atom was mostly empty space would be proven false.' },
-        ] },
-        { m: 'e.', t: 'The Pepsi Challenge (Advertisement)', c: [
-          { m: 'i.', t: '1982 Pepsi Cola "Take the Pepsi Challenge" TV Commercial. Uploaded by ewjxn, 24 Mar. 2020, www.youtube.com/watch?v=Qgr5kc5QdBU.' },
-          { m: 'ii.', t: 'The Pepsi challenge was a marketing campaign done by Pepsi where they make participants blind test Pepsi and Coca-Cola, then participants choose which soda they like better. ("1982 Pepsi Cola" 00:08–00:22)' },
-          { m: 'iii.', t: 'By conducting this experiment, Pepsi can show the fact that Pepsi tastes better through a claim, and then testing that claim in a scientific way. ("1982 Pepsi Cola" 00:08–00:22)' },
-          { m: 'iv.', t: 'They designed the experiment to be able to be falsified. If the participants say they like Coca-Cola more than Pepsi, the claim that Pepsi tastes better has immediately been falsified. This draws on how the claim cannot be proven true, but it can be tested and only proven false. ("1982 Pepsi Cola" 00:08–00:22)', video: 'Qgr5kc5QdBU' },
+      { m: '', t: 'Falsification:', c: [
+        { m: '-', t: 'Falsification says you can never prove a theory true, you can only prove it false. Science can never prove anything to be 100% true.' },
+        { m: '-', t: 'To illustrate this reasoning, imagine that you travel the world and count 10,000 white swans. Can you now say with 100% certainty that there are no black swans? No, the 10,001 swan could be a black swan and disprove your theory. Science works in a similar way, theories can only be tested and proven false, never proven true. Science experiments are designed to prove scientific theories wrong, rather than to test them as right. (Shea)' },
+        { m: '-', t: 'An example is the gold foil experiment, it was designed to see if particles would go through a thin layer of gold foil, if they all bounced off / didn’t go through, the theory that the atom was mostly empty space would be proven false.' },
+        { m: 'Application Piece: The Pepsi Challenge', c: [
+          { m: '-', t: 'The Pepsi challenge was a marketing campaign done by Pepsi where they make participants blind test Pepsi and Coca-Cola, then participants choose which soda they like better. By conducting this experiment, Pepsi can show the fact that Pepsi tastes better through a claim, and then testing that claim in a scientific way. They designed the experiment to be able to be falsified. If the participants say they like Coca-Cola more than Pepsi, the claim that Pepsi tastes better has immediately been falsified. This draws on how the claim cannot be proven true, but it can be tested and only proven false. ("1982 Pepsi Cola" 00:08–00:22)', video: 'Qgr5kc5QdBU' },
         ] },
       ] },
     ],
@@ -208,6 +188,8 @@ export const sections = [
       'Psillos, Stathis. "Realism and Theory Change in Science." The Stanford Encyclopedia of Philosophy, edited by Edward N. Zalta, Fall 2022 ed., Metaphysics Research Lab, Stanford University, 11 July 2022, plato.stanford.edu/entries/realism-theory-change/#ScieRealPessIndu.',
       'Shea, Brendan. "Karl Popper: Philosophy of Science." Internet Encyclopedia of Philosophy, edited by James Fieser and Bradley Dowden, iep.utm.edu/pop-sci/. Accessed 26 Nov. 2026.',
       '1982 Pepsi Cola "Take the Pepsi Challenge" TV Commercial. Uploaded by ewjxn, 24 Mar. 2020, www.youtube.com/watch?v=Qgr5kc5QdBU.',
+      'Velasquez, Manuel. Philosophy: A Text with Readings. 11th ed., Cengage Learning, 2011.',
+      ':mowieedditz_1."Once you understand this scene, you\'ll never watch Life of Pi the same way again." YouTube, 2 June 2026, www.youtube.com/watch?v=gZF6Ys7diDg.',
     ],
   },
 ]

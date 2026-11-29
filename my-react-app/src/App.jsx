@@ -53,19 +53,76 @@ function Block({ b }) {
   }
 }
 
-function Outline({ items }) {
+function collectVideos(items) {
+  return items.flatMap((item) => [
+    ...(item.video ? [item.video] : []),
+    ...(item.c ? collectVideos(item.c) : []),
+  ])
+}
+
+function Outline({ items, className = '', showVideos = true }) {
+  const isCriticismSections = className.includes('criticism-sections')
+  const isApplicationDetails = className === 'application-details'
+
   return (
-    <ul className="outline">
-      {items.map((it, i) => (
-        <li key={i}>
-          <div className="row">
-            <span className="marker">{it.m}</span>
-            <span><Linkify text={it.t} /></span>
-          </div>
-          {it.video && <Video id={it.video} />}
-          {it.c && <Outline items={it.c} />}
-        </li>
-      ))}
+    <ul className={`outline ${className}`}>
+      {items.map((it, i) => {
+        const detail = isApplicationDetails ? it.t?.match(/^(Description|Explanation):\s*([\s\S]*)$/) : null
+        const applicationPieces = isCriticismSections && it.c
+          ? it.c.filter((child) => child.m?.startsWith('Application Piece:'))
+          : []
+        const applicationVideos = collectVideos(applicationPieces)
+        const content = isCriticismSections && it.c ? (
+          <>
+            <div className="criticism-columns">
+              <div className="criticism-main">
+                <Outline
+                  items={it.c.filter((child) => !child.m?.startsWith('Application Piece:'))}
+                  showVideos={showVideos}
+                />
+              </div>
+              {applicationPieces.map((application, index) => (
+                <div className="criticism-application" key={index}>
+                  <Outline
+                    items={[{ ...application, m: '', t: application.m }]}
+                    className="application-piece"
+                    showVideos={false}
+                  />
+                </div>
+              ))}
+            </div>
+            {applicationVideos.length > 0 && (
+              <div className="criticism-videos">
+                {applicationVideos.map((id, index) => <Video id={id} key={`${id}-${index}`} />)}
+              </div>
+            )}
+          </>
+        ) : it.c ? (
+          <Outline
+            items={it.c}
+            className={className === 'application-piece' ? 'application-details' : ''}
+            showVideos={showVideos}
+          />
+        ) : null
+
+        return (
+          <li key={i} className={isCriticismSections ? `criticism-section criticism-section-${i + 1}` : ''}>
+            {detail ? (
+              <div className="application-detail">
+                <h4>{detail[1]}</h4>
+                <p><Linkify text={detail[2]} /></p>
+              </div>
+            ) : (
+              <div className="row">
+                {it.m && it.m !== '-' && <span className="marker">{it.m}</span>}
+                {it.t && <span><Linkify text={it.t} /></span>}
+              </div>
+            )}
+            {showVideos && it.video && <Video id={it.video} />}
+            {content}
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -129,19 +186,39 @@ export default function App() {
 
       <main key={s.id}>
         <div className="glow" aria-hidden="true">
-          <div className="arc" />
+          {s.id !== 'criticisms' && <div className="arc" />}
         </div>
         <section className="panel">
           <div className="eyebrow">
             {String(idx + 1).padStart(2, '0')} · {s.label}
           </div>
-          <h1>{s.author}</h1>
-          <h2>{s.title}</h2>
+          {s.id === 'criticisms' ? (
+            <div className="criticism-header">
+              <div className="criticism-title">
+                <h1>{s.author}</h1>
+                <h2>{s.title}</h2>
+              </div>
+              <aside className="criticism-ad">
+                <span className="ad-label">Ad</span>
+                <img src={s.ad} alt="Advertisement: Sourish's Automotive Detailing Service" />
+              </aside>
+            </div>
+          ) : (
+            <>
+              <h1>{s.author}</h1>
+              <h2>{s.title}</h2>
+            </>
+          )}
 
-          <div className={s.ad ? 'layout has-ad' : 'layout'}>
-          <div className="card">
+          <div className={s.ad && s.id !== 'criticisms' ? 'layout has-ad' : 'layout'}>
+          <div className={s.id === 'criticisms' ? 'card criticism-card' : 'card'}>
             {s.blocks && s.blocks.map((b, i) => <Block key={i} b={b} />)}
-            {s.outline && <Outline items={s.outline} />}
+            {s.outline && (
+              <Outline
+                items={s.outline}
+                className={s.id === 'criticisms' ? 'criticism-sections' : ''}
+              />
+            )}
 
             <div className="cited">
               <h3>Works Cited</h3>
@@ -152,7 +229,7 @@ export default function App() {
               </ul>
             </div>
           </div>
-          {s.ad && (
+          {s.ad && s.id !== 'criticisms' && (
             <aside className="ad">
               <span className="ad-label">Ad</span>
               <img src={s.ad} alt="Advertisement: The Benefits of Lava Avocado" />
