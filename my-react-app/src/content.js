@@ -3,6 +3,7 @@ import marchPoster from './assets/march-for-science.jpg'
 import sourishAd from './assets/sourish-detailing-ad.png'
 import ayaanAd from './assets/ayaan-boba-ad.jpg'
 import karlPopper from './assets/karl-popper.jpg'
+import hassamAd from './assets/hassam-milkshake-ad.jpg'
 // All text below is copied verbatim from the group's PDF (Epistemology Webpage).
 // Block types: h (heading), p (paragraph), q (bullet), src (source line), cite (citation), video (YouTube id)
 
@@ -53,6 +54,7 @@ export const sections = [
 
   {
     id: 'strengths',
+    ad: hassamAd,
     label: 'Strengths',
     author: 'Hassam',
     title: 'Strengths of the View That Science Gives Us Knowledge and Truth',
