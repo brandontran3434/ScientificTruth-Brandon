@@ -210,7 +210,7 @@ export default function App() {
             </>
           )}
 
-          <div className={s.ad && s.id !== 'criticisms' ? 'layout has-ad' : 'layout'}>
+          <div className={s.ad && s.id !== 'criticisms' ? `layout has-ad ${s.id}-layout` : 'layout'}>
           <div className={s.id === 'criticisms' ? 'card criticism-card' : 'card'}>
             {s.blocks && s.blocks.map((b, i) => <Block key={i} b={b} />)}
             {s.outline && (
@@ -230,9 +230,9 @@ export default function App() {
             </div>
           </div>
           {s.ad && s.id !== 'criticisms' && (
-            <aside className="ad">
+            <aside className={`ad ${s.id}-ad`}>
               <span className="ad-label">Ad</span>
-              <img src={s.ad} alt="Advertisement: The Benefits of Lava Avocado" />
+              <img src={s.ad} alt={`Advertisement for ${s.author}'s section`} />
             </aside>
           )}
           </div>

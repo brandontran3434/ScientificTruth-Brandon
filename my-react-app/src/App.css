@@ -94,17 +94,21 @@ main { position: relative; flex: 1; min-width: 0; overflow: hidden; }
 .panel h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 12px; background: linear-gradient(180deg, #fff 40%, #8f86c9); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .panel h2 { font-size: clamp(18px, 2.6vw, 24px); font-weight: 500; color: var(--muted); margin: 0 0 36px; line-height: 1.35; max-width: 640px; }
 
-.layout.has-ad { display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 28px; align-items: start; }
+.layout.has-ad { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 28px; align-items: start; }
+.layout.has-ad.philosopher-layout { grid-template-columns: minmax(0, 1fr) 310px; }
 .ad { position: sticky; top: 24px; }
 .ad img {
   display: block;
   width: 100%;
-  height: 540px;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
   border-radius: 18px;
   border: 1px solid rgba(160, 150, 255, 0.35);
   box-shadow: 0 0 36px rgba(124,108,255,.38), 0 12px 32px rgba(0,0,0,.45);
+}
+.overview-ad img {
+  height: 540px;
+  object-fit: cover;
+  object-position: center;
 }
 .ad-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #cfc8ff; margin: 0 0 8px 4px; }
 @media (max-width: 1100px) {
