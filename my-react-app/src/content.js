@@ -2,6 +2,7 @@ import lavaAd from './assets/lava-avocado-ad.png'
 import marchPoster from './assets/march-for-science.jpg'
 import sourishAd from './assets/sourish-detailing-ad.png'
 import ayaanAd from './assets/ayaan-boba-ad.jpg'
+import karlPopper from './assets/karl-popper.jpg'
 // All text below is copied verbatim from the group's PDF (Epistemology Webpage).
 // Block types: h (heading), p (paragraph), q (bullet), src (source line), cite (citation), video (YouTube id)
 
@@ -102,6 +103,7 @@ export const sections = [
   {
     id: 'philosopher',
     ad: ayaanAd,
+    sidePhoto: { src: karlPopper, alt: 'Portrait of Karl Popper', label: 'Karl Popper' },
     label: 'Philosopher',
     author: 'Ayaan',
     title: 'Philosopher: Karl Popper',

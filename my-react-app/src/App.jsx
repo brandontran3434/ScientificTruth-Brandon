@@ -233,6 +233,12 @@ export default function App() {
             <aside className={`ad ${s.id}-ad`}>
               <span className="ad-label">Ad</span>
               <img src={s.ad} alt={`Advertisement for ${s.author}'s section`} />
+              {s.sidePhoto && (
+                <div className="side-photo">
+                  <span className="ad-label">{s.sidePhoto.label}</span>
+                  <img src={s.sidePhoto.src} alt={s.sidePhoto.alt} />
+                </div>
+              )}
             </aside>
           )}
           </div>

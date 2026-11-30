@@ -111,6 +111,7 @@ main { position: relative; flex: 1; min-width: 0; overflow: hidden; }
   object-position: center;
 }
 .ad-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #cfc8ff; margin: 0 0 8px 4px; }
+.side-photo { margin-top: 24px; }
 @media (max-width: 1100px) {
   .layout.has-ad { grid-template-columns: 1fr; }
   .ad { position: static; max-width: 300px; margin: 0 auto; }
